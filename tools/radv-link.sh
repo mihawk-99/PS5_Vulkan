@@ -22,7 +22,11 @@ radv_link_recipe() {
     local compiler=${PS5_CLANG:-$(command -v clang || command -v clang-18 || true)}
     [[ -n $compiler ]] || { echo "clang was not found; set PS5_CLANG" >&2; return 2; }
     local builtins
-    builtins="$("$compiler" --print-resource-dir)/lib/linux/libclang_rt.builtins-x86_64.a"
+    builtins=${PS5_CLANG_BUILTINS:-"$("$compiler" --print-resource-dir)/lib/linux/libclang_rt.builtins-x86_64.a"}
+    if [[ ! -f $builtins && -n ${PS5_DEPS:-} ]]; then
+        local bundled_builtins="$PS5_DEPS/llvm/lib/clang/18/lib/linux/libclang_rt.builtins-x86_64.a"
+        [[ ! -f $bundled_builtins ]] || builtins=$bundled_builtins
+    fi
     local platform="$sdk_root/target/lib/libps5platform.a"
 
     radv_linker_script=(-T "$root/tooling/psbc/ps5-pie-unwind.ld" -L "$root/tooling/native")
