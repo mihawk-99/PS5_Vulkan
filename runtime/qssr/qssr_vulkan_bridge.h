@@ -16,8 +16,8 @@
  * vkQueueWaitIdle before linked Agc submission; after return, output is
  * ready in GENERAL layout for the next Vulkan submission.
  *
- * Copyright (C) 2026 Mihawk
- * SPDX-License-Identifier: MIT
+ * Copyright (C) 2026 Mihawk-99
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #ifndef QSSR_VULKAN_BRIDGE_H
 #define QSSR_VULKAN_BRIDGE_H

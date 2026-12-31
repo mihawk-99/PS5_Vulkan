@@ -2,8 +2,8 @@
  * qssr_vulkan_bridge.cpp - synchronous Vulkan/RADV to Agc bridge for
  * base-PS5 QSSR (sce::Psml::Mfsr2b).
  *
- * Copyright (C) 2026 Mihawk
- * SPDX-License-Identifier: MIT
+ * Copyright (C) 2026 Mihawk-99
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "qssr_vulkan_bridge.h"
 
